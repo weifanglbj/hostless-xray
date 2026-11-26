@@ -14,7 +14,7 @@ cat > /tmp/xray/config.json <<EOF
   "inbounds": [{
     "port": $PORT,
     "protocol": "vless",
-    "settings": {"clients": [{"id": "$UUID"}]},
+    "settings": {"clients": [{"id": "$UUID"}], "decryption": "none"},
     "streamSettings": {
       "network": "ws",
       "security": "none",
