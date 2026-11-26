@@ -5,8 +5,10 @@ if [ -z "$UUID" ]; then
   exit 1
 fi
 PORT="${PORT:-8080}"
-mkdir -p /etc/xray
-cat > /etc/xray/config.json <<EOF
+# Hostless runs the container with a read-only root filesystem,
+# so write the generated config to /tmp (writable) instead of /etc/xray.
+mkdir -p /tmp/xray
+cat > /tmp/xray/config.json <<EOF
 {
   "log": {"loglevel": "warning"},
   "inbounds": [{
@@ -23,4 +25,4 @@ cat > /etc/xray/config.json <<EOF
 }
 EOF
 echo "Starting Xray on port $PORT, path /ws"
-exec /usr/local/bin/xray run -c /etc/xray/config.json
+exec /usr/local/bin/xray run -c /tmp/xray/config.json
